@@ -66,6 +66,7 @@
     <string name="text_size_xlarge">الأكبر</string>
     <string name="text_size_sample">ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ.</string>
     <string name="text_size_hint">يُطبَّق الحجم على المواد داخل النافذة.</string>
+    <string name="settings_ai_hint">المفتاح والمزوّد والنموذج للتعرف على الكلمات في الكتب المفحوصة.</string>
     <string name="settings_floating">الزر العائم</string>
     <string name="settings_replay">إعادة معالج الإعداد</string>
 
@@ -83,7 +84,7 @@
     <string name="about_data_hw">Hans Wehr، A Dictionary of Modern Written Arabic. © Harrassowitz Verlag. لا يُعاد نشر نص القاموس.</string>
     <string name="about_data_analyzer">تحليل الصيغ منقول من camel-tools: GPL-3.</string>
     <string name="about_privacy_title">الخصوصية</string>
-    <string name="about_privacy_network">لا يرسل التطبيق أي شيء إلى الشبكة. الاستثناءات الوحيدة: تنزيل النموذج الاختياري بزرك (يصل مع النموذج) وبناء حزمة الصرف من أرشيف CAMeL على هذا الجهاز.</string>
+    <string name="about_privacy_network">لا يرسل التطبيق أي شيء إلى الشبكة. الاستثناءات: تنزيل النموذج الاختياري بزرك، وبناء حزمة الصرف من أرشيف CAMeL على هذا الجهاز، والتعرف بالذكاء الاصطناعي على الكلمات في الكتب المفحوصة (شاشة «الفحص (ذكاء اصطناعي)»، متوقف افتراضيًا: لا يخرج من الجهاز إلا السطر المقتطع مع النقطة).</string>
     <string name="about_privacy_screen">يُستخدم نص الشاشة لتحديد الجملة المحيطة بالكلمة المحددة فقط، ولا يُحفظ في أي مكان.</string>
     <string name="about_privacy_history">لا يحتفظ التطبيق بسجل استعلامات.</string>
 
@@ -294,12 +295,61 @@
     <string name="reader_empty_title">افتح كتاباً</string>
     <string name="reader_empty_body">يُفتح الكتاب من ذاكرة الهاتف ولا يُرسل إلى أي مكان. المس كلمة عربية ليفتح القاموس نفسه المستخدم عند تحديد النص في التطبيقات الأخرى، مع المعنى حسب الجملة وزر الإضافة إلى Anki.</string>
     <string name="reader_pick">اختر كتاباً</string>
-    <string name="reader_formats">الصيغ: EPUB، وPDF الذي يحتوي طبقة نصية، وFB2، وHTML، وTXT. الصور الممسوحة بلا طبقة نصية لا تُفتح: التعرف الضوئي على الحروف لم يُنجز بعد.</string>
+    <string name="reader_formats">الصيغ: EPUB، وPDF الذي يحتوي طبقة نصية، وFB2، وHTML، وTXT. الصور الممسوحة بلا طبقة نصية تُفتح في شاشة «الفحص (ذكاء اصطناعي)»: اللمس على كلمة يتعرف عليها عبر مزوّد الذكاء الاصطناعي المختار.</string>
     <string name="reader_loading">جارٍ الفتح: %1$s</string>
     <string name="reader_failed_title">لم يُفتح الكتاب</string>
-    <string name="reader_failed_body">تعذّر قراءة "%1$s". الصيغ المدعومة: EPUB، وPDF بطبقة نصية، وFB2، وHTML، وTXT. الكتب المحمية والصور الممسوحة بلا نص غير مدعومة.</string>
+    <string name="reader_failed_body">تعذّر قراءة \"%1$s\". الصيغ المدعومة: EPUB، وPDF بطبقة نصية، وFB2، وHTML، وTXT. الكتب المحمية غير مدعومة؛ افتح الصورة الممسوحة بلا طبقة نصية في شاشة «الفحص (ذكاء اصطناعي)».</string>
     <string name="reader_chapter_of">%1$s · %2$d من %3$d</string>
     <string name="reader_prev">السابق</string>
     <string name="reader_next">التالي</string>
     <string name="reader_tap_hint">المس كلمة لفتح القاموس</string>
+
+    <!-- الفحص (ذكاء اصطناعي) -->
+    <string name="home_scan">الفحص (ذكاء اصطناعي)</string>
+    <string name="home_scan_sub">التعرف على كلمة في كتاب مفحوص أو صورة صفحة</string>
+    <string name="scan_title">الفحص (ذكاء اصطناعي)</string>
+    <string name="scan_settings">إعدادات الذكاء الاصطناعي</string>
+    <string name="scan_intro">افتح كتابًا مفحوصًا (PDF) أو صورة صفحة والمس كلمة. يقتطع التطبيق السطر ويضع نقطة عند موضع اللمس ويسأل النموذج المختار أي كلمة تحت النقطة. تفتح الكلمة في النافذة نفسها مع المعاني وزر «أضف إلى Anki».</string>
+    <string name="scan_disabled_title">طلبات الذكاء الاصطناعي متوقفة</string>
+    <string name="scan_disabled_body">التعرف على الكلمات في الكتب المفحوصة يرسل السطر المقتطع من الصفحة إلى مزوّد الذكاء الاصطناعي المختار. هذا هو الشيء الوحيد الذي يخرج من الجهاز. فعّل الطلبات في الإعدادات واختر المزوّد وأدخل مفتاح API واختر النموذج.</string>
+    <string name="scan_formats">الصيغ: PDF (كتاب مفحوص أو صفحة) والصور (JPG وPNG وWEBP وBMP وHEIC).</string>
+    <string name="scan_pick">اختر ملفًا</string>
+    <string name="scan_loading">جارٍ الفتح: %1$s</string>
+    <string name="scan_failed_title">لم يُفتح الملف</string>
+    <string name="scan_failed_body">تعذّر فتح "%1$s". تحقق من الصيغة: PDF أو صورة. الملفات المحمية بالـ DRM غير مدعومة.</string>
+    <string name="scan_page_of">الصفحة %1$d من %2$d</string>
+    <string name="scan_prev">الصفحة السابقة</string>
+    <string name="scan_next">التالي</string>
+    <string name="scan_tap_hint">المس كلمة للتعرف عليها وفتح القاموس</string>
+    <string name="scan_recognizing">جارٍ سؤال النموذج…</string>
+    <string name="scan_result">تم التعرف: %1$s</string>
+    <string name="scan_error_title">لم يتم التعرف</string>
+    <string name="scan_need_config">حدّد المزوّد ومفتاح API والنموذج في إعدادات الذكاء الاصطناعي.</string>
+    <string name="scan_page_loading">أفتح الصفحة…</string>
+    <string name="scan_page_failed">تعذّر عرض الصفحة.</string>
+    <string name="scan_ai_title">إعدادات الذكاء الاصطناعي</string>
+    <string name="scan_ai_intro">المزوّد ومفتاح API والنموذج للتعرف على الكلمات في الكتب المفحوصة. لا يختبر التطبيق المفتاح أو النموذج بطلبات تجريبية: تُحدَّث قائمة النماذج بزر، ويُجرَّب النموذج عند أول لمسة.</string>
+    <string name="scan_ai_enable_title">السماح بطلبات الذكاء الاصطناعي</string>
+    <string name="scan_ai_enable_hint">متوقف افتراضيًا. ما دام الزر متوقفًا لا يرسل شاشة الفحص شيئًا إلى الشبكة.</string>
+    <string name="scan_ai_provider_title">المزوّد</string>
+    <string name="scan_ai_provider_gemini">Gemini</string>
+    <string name="scan_ai_provider_openrouter">OpenRouter</string>
+    <string name="scan_ai_provider_nvidia">NVIDIA</string>
+    <string name="scan_ai_key_label">مفتاح API</string>
+    <string name="scan_ai_key_hint">يُحفظ المفتاح في إعدادات التطبيق فقط ويُرسل إلى المزوّد المختار وحده. لكل مزوّد مفتاحه الخاص.</string>
+    <string name="scan_ai_need_key">أدخل مفتاح API أولًا.</string>
+    <string name="scan_ai_fetch_models">تحديث قائمة النماذج</string>
+    <string name="scan_ai_models_title">نماذج تقبل الصور</string>
+    <string name="scan_ai_models_count">عدد النماذج: %1$d</string>
+    <string name="scan_ai_models_empty">أجاب المزوّد لكن لا توجد نماذج تقبل الصور في القائمة. اكتب اسم النموذج يدويًا.</string>
+    <string name="scan_ai_models_failed">لم تُستلم قائمة النماذج.</string>
+    <string name="scan_ai_models_stale">القائمة جُلبت لمفتاح آخر. حدّثها أو اختر النموذج يدويًا.</string>
+    <string name="scan_ai_filter_label">تصفية بالاسم</string>
+    <string name="scan_ai_filter_none">لا نتائج. ضيّق التصفية أو اكتب اسم النموذج يدويًا.</string>
+    <string name="scan_ai_more_models">نماذج أخرى: %1$d. ضيّق التصفية لرؤيتها.</string>
+    <string name="scan_ai_manual_title">النموذج يدويًا</string>
+    <string name="scan_ai_manual_hint">معرّف النموذج إن لم يكن في القائمة أو لم تُجلب القائمة.</string>
+    <string name="scan_ai_model_label">النموذج</string>
+    <string name="scan_ai_privacy_title">ما يُرسل إلى الشبكة</string>
+    <string name="scan_ai_privacy_body">فقط السطر المقتطع من الصفحة ونقطة حمراء عند موضع اللمس والتعليمة التي تحدد المطلوب. لا يُرسل الكتاب ولا الصفحات الأخرى ولا المفتاح في متن الطلب، ولا يُحفظ أي سجل.</string>
 </resources>

@@ -1,6 +1,7 @@
 package com.bernkastel5.haqomu.ui
 
 import android.content.Context
+import com.bernkastel5.haqomu.ai.AiProvider
 import com.bernkastel5.haqomu.service.AccessibilityMode
 import com.bernkastel5.haqomu.ui.theme.ThemeMode
 
@@ -23,6 +24,12 @@ object HaqomuPrefs {
     private const val KEY_UPDATE_CHECKED_AT = "update_checked_at"
     private const val KEY_UPDATE_SEEN_CODE = "update_seen_code"
     private const val KEY_INSTALL_ATTEMPTS = "install_attempts"
+    private const val KEY_AI_PROVIDER = "ai_provider"
+    private const val KEY_AI_KEY_PREFIX = "ai_api_key_"
+    private const val KEY_AI_MODEL_PREFIX = "ai_model_"
+    private const val KEY_AI_MODELS_PREFIX = "ai_models_"
+    private const val KEY_AI_MODELS_AT_PREFIX = "ai_models_at_"
+    private const val KEY_SCAN_AI_ENABLED = "scan_ai_enabled"
 
     private fun prefs(context: Context) =
         context.getSharedPreferences(FILE, Context.MODE_PRIVATE)
@@ -134,4 +141,56 @@ object HaqomuPrefs {
 
     fun setInstallAttempts(context: Context, value: Int) =
         prefs(context).edit().putInt(KEY_INSTALL_ATTEMPTS, value).apply()
+
+    // ---------------------------------------------------------------- ИИ (скан книг)
+
+    /** Провайдер ИИ для распознавания слов на сканах. По умолчанию Gemini. */
+    fun aiProvider(context: Context): AiProvider =
+        AiProvider.fromId(prefs(context).getString(KEY_AI_PROVIDER, AiProvider.Gemini.id))
+
+    fun setAiProvider(context: Context, provider: AiProvider) =
+        prefs(context).edit().putString(KEY_AI_PROVIDER, provider.id).apply()
+
+    /** Ключ API пользователя (свой у каждого провайдера). Хранится в приватных настройках. */
+    fun aiApiKey(context: Context, provider: AiProvider = aiProvider(context)): String =
+        prefs(context).getString(KEY_AI_KEY_PREFIX + provider.id, "") ?: ""
+
+    fun setAiApiKey(context: Context, provider: AiProvider, key: String) =
+        prefs(context).edit().putString(KEY_AI_KEY_PREFIX + provider.id, key.trim()).apply()
+
+    /** Выбранная модель у провайдера (своя у каждого провайдера). */
+    fun aiModel(context: Context, provider: AiProvider = aiProvider(context)): String =
+        prefs(context).getString(KEY_AI_MODEL_PREFIX + provider.id, "") ?: ""
+
+    fun setAiModel(context: Context, provider: AiProvider, model: String) =
+        prefs(context).edit().putString(KEY_AI_MODEL_PREFIX + provider.id, model.trim()).apply()
+
+    /** Сохранённый список моделей провайдера (JSON с отпечатком ключа); null — не запрашивали. */
+    fun aiModels(context: Context, provider: AiProvider = aiProvider(context)): String? =
+        prefs(context).getString(KEY_AI_MODELS_PREFIX + provider.id, null)
+
+    fun setAiModels(context: Context, provider: AiProvider, catalogJson: String?) {
+        val editor = prefs(context).edit()
+        if (catalogJson == null) editor.remove(KEY_AI_MODELS_PREFIX + provider.id)
+        else editor.putString(KEY_AI_MODELS_PREFIX + provider.id, catalogJson)
+        editor.apply()
+    }
+
+    /** Когда список моделей запрашивали (мс от эпохи, 0 — не запрашивали). */
+    fun aiModelsFetchedAt(context: Context, provider: AiProvider = aiProvider(context)): Long =
+        prefs(context).getLong(KEY_AI_MODELS_AT_PREFIX + provider.id, 0L)
+
+    fun setAiModelsFetchedAt(context: Context, provider: AiProvider, value: Long) =
+        prefs(context).edit().putLong(KEY_AI_MODELS_AT_PREFIX + provider.id, value).apply()
+
+    /**
+     * Разрешены ли запросы к ИИ для распознавания слов на сканах (TZ §8).
+     * По умолчанию **выключено**: без явного согласия пользователя ни одна картинка
+     * не уходит в сеть. Включается тумблером на экране «Скан (ИИ)».
+     */
+    fun scanAiEnabled(context: Context): Boolean =
+        prefs(context).getBoolean(KEY_SCAN_AI_ENABLED, false)
+
+    fun setScanAiEnabled(context: Context, value: Boolean) =
+        prefs(context).edit().putBoolean(KEY_SCAN_AI_ENABLED, value).apply()
 }

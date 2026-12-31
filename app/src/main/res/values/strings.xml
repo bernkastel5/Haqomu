@@ -66,6 +66,7 @@
     <string name="text_size_xlarge">Самый крупный</string>
     <string name="text_size_sample">ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ.</string>
     <string name="text_size_hint">Размер применяется к статьям в попапе.</string>
+    <string name="settings_ai_hint">Ключ, провайдер и модель для распознавания слов на сканах.</string>
     <string name="settings_floating">Плавающая кнопка</string>
     <string name="settings_replay">Повторить мастер настройки</string>
 
@@ -83,7 +84,7 @@
     <string name="about_data_hw">Hans Wehr, A Dictionary of Modern Written Arabic. © Harrassowitz Verlag. Текст словаря не распространяется.</string>
     <string name="about_data_analyzer">Анализ словоформ портирован из camel-tools: GPL-3.</string>
     <string name="about_privacy_title">Конфиденциальность</string>
-    <string name="about_privacy_network">Приложение ничего не отправляет в сеть. Исключения: загрузка опциональной модели по вашей кнопке (появится вместе с моделью) и подготовка морфологического пака из официального архива CAMeL на этом устройстве.</string>
+    <string name="about_privacy_network">Приложение ничего не отправляет в сеть. Исключения: загрузка опциональной модели по вашей кнопке, подготовка морфологического пака из официального архива CAMeL на этом устройстве и распознавание слов на сканах через ИИ (экран «Скан (ИИ)», выключено по умолчанию: уходит только вырезанная строка страницы с точкой).</string>
     <string name="about_privacy_screen">Текст экрана используется только для поиска предложения вокруг выделенного слова и нигде не сохраняется.</string>
     <string name="about_privacy_history">История запросов не ведётся.</string>
 
@@ -294,12 +295,61 @@
     <string name="reader_empty_title">Открыть книгу</string>
     <string name="reader_empty_body">Книга открывается из памяти телефона и никуда не отправляется. Тап по арабскому слову открывает тот же словарь, что и выделение в других приложениях: со смыслом по предложению и кнопкой «В Anki».</string>
     <string name="reader_pick">Выбрать книгу</string>
-    <string name="reader_formats">Форматы: EPUB, PDF с текстовым слоем, FB2, HTML, TXT. Сканы без текстового слоя не открываются: распознавание текста (OCR) пока не сделано.</string>
+    <string name="reader_formats">Форматы: EPUB, PDF с текстовым слоем, FB2, HTML, TXT. Сканы без текстового слоя открываются на экране «Скан (ИИ)»: тап по слову распознаёт его через выбранного провайдера ИИ.</string>
     <string name="reader_loading">Открываю: %1$s</string>
     <string name="reader_failed_title">Книга не открылась</string>
-    <string name="reader_failed_body">Не удалось прочитать «%1$s». Проверьте формат: EPUB, PDF с текстовым слоем, FB2, HTML, TXT. Книги с защитой (DRM) и сканы без текста не поддерживаются.</string>
+    <string name="reader_failed_body">Не удалось прочитать «%1$s». Проверьте формат: EPUB, PDF с текстовым слоем, FB2, HTML, TXT. Книги с защитой (DRM) не поддерживаются; скан без текстового слоя откройте на экране «Скан (ИИ)».</string>
     <string name="reader_chapter_of">%1$s · %2$d из %3$d</string>
     <string name="reader_prev">Назад по книге</string>
     <string name="reader_next">Дальше</string>
     <string name="reader_tap_hint">Тап по слову открывает словарь</string>
+
+    <!-- Скан (ИИ) -->
+    <string name="home_scan">Скан (ИИ)</string>
+    <string name="home_scan_sub">Распознать слово на скане книги или фото страницы</string>
+    <string name="scan_title">Скан (ИИ)</string>
+    <string name="scan_settings">Настройки ИИ</string>
+    <string name="scan_intro">Откройте скан книги (PDF) или фото страницы и тапните по слову. Приложение вырежет строку с точкой в месте тапа и спросит у выбранной модели ИИ, какое слово под точкой. Найденное слово откроется в том же попапе со смыслом и кнопкой «В Anki».</string>
+    <string name="scan_disabled_title">Запросы к ИИ выключены</string>
+    <string name="scan_disabled_body">Распознавание на сканах отправляет вырезанную строку страницы выбранному провайдеру ИИ. Это единственное, что уходит в сеть. Включите запросы к ИИ в настройках, укажите провайдера, ключ API и модель.</string>
+    <string name="scan_formats">Форматы: PDF (скан или страница книги) и картинка (JPG, PNG, WEBP, BMP, HEIC).</string>
+    <string name="scan_pick">Выбрать файл</string>
+    <string name="scan_loading">Открываю: %1$s</string>
+    <string name="scan_failed_title">Файл не открылся</string>
+    <string name="scan_failed_body">Не удалось открыть «%1$s». Проверьте формат: PDF или картинка. Файлы с защитой (DRM) не поддерживаются.</string>
+    <string name="scan_page_of">Страница %1$d из %2$d</string>
+    <string name="scan_prev">Назад по страницам</string>
+    <string name="scan_next">Дальше</string>
+    <string name="scan_tap_hint">Тап по слову распознаёт его и открывает словарь</string>
+    <string name="scan_recognizing">Спрашиваю модель…</string>
+    <string name="scan_result">Распознано: %1$s</string>
+    <string name="scan_error_title">Не распознано</string>
+    <string name="scan_need_config">Укажите провайдера, ключ API и модель в настройках ИИ.</string>
+    <string name="scan_page_loading">Открываю страницу…</string>
+    <string name="scan_page_failed">Страница не отрисовалась.</string>
+    <string name="scan_ai_title">Настройки ИИ</string>
+    <string name="scan_ai_intro">Провайдер, ключ API и модель для распознавания слов на сканах. Приложение не проверяет ключ и модель пробными запросами: список моделей обновляется по кнопке, а модель проверяется первым тапом.</string>
+    <string name="scan_ai_enable_title">Разрешить запросы к ИИ</string>
+    <string name="scan_ai_enable_hint">Выключено по умолчанию. Пока тумблер выключен, экран скана ничего не отправляет в сеть.</string>
+    <string name="scan_ai_provider_title">Провайдер</string>
+    <string name="scan_ai_provider_gemini">Gemini</string>
+    <string name="scan_ai_provider_openrouter">OpenRouter</string>
+    <string name="scan_ai_provider_nvidia">NVIDIA</string>
+    <string name="scan_ai_key_label">Ключ API</string>
+    <string name="scan_ai_key_hint">Ключ хранится только в настройках приложения и передаётся лишь выбранному провайдеру. У каждого провайдера свой ключ.</string>
+    <string name="scan_ai_need_key">Сначала введите ключ API.</string>
+    <string name="scan_ai_fetch_models">Обновить список моделей</string>
+    <string name="scan_ai_models_title">Модели, принимающие изображения</string>
+    <string name="scan_ai_models_count">Найдено моделей: %1$d</string>
+    <string name="scan_ai_models_empty">Провайдер ответил, но моделей с приёмом изображений в списке нет. Введите имя модели вручную.</string>
+    <string name="scan_ai_models_failed">Список моделей не получен.</string>
+    <string name="scan_ai_models_stale">Список получен для другого ключа. Обновите его или выберите модель вручную.</string>
+    <string name="scan_ai_filter_label">Фильтр по имени</string>
+    <string name="scan_ai_filter_none">Ничего не нашлось. Уточните фильтр или введите имя модели вручную.</string>
+    <string name="scan_ai_more_models">И ещё моделей: %1$d. Уточните фильтр, чтобы увидеть их.</string>
+    <string name="scan_ai_manual_title">Модель вручную</string>
+    <string name="scan_ai_manual_hint">Идентификатор модели, если её нет в списке или список не получен.</string>
+    <string name="scan_ai_model_label">Модель</string>
+    <string name="scan_ai_privacy_title">Что уходит в сеть</string>
+    <string name="scan_ai_privacy_body">Только вырезанная строка страницы с красной точкой в месте тапа и инструкция, какой ответ нужен. Книга, другие страницы и ключ в теле запроса не передаются; история не ведётся.</string>
 </resources>

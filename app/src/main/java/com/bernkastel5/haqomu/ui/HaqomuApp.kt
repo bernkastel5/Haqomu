@@ -14,7 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import com.bernkastel5.haqomu.ui.theme.HaqomuTheme
 
 /** Экраны приложения. Навигация через состояние, без внешних зависимостей. */
-enum class Screen { Home, Reader, Import, Anki, Settings, Accessibility, Model, Update, About, PopupPreview }
+enum class Screen { Home, Reader, Scan, Import, Anki, Settings, Accessibility, Model, AiSettings, Update, About, PopupPreview }
 
 @Composable
 fun HaqomuApp() {
@@ -40,6 +40,10 @@ fun HaqomuApp() {
             when (screen) {
                 Screen.Home -> HomeScreen(onOpen = { screen = it })
                 Screen.Reader -> ReaderScreen(onBack = { screen = Screen.Home })
+                Screen.Scan -> ScanScreen(
+                    onBack = { screen = Screen.Home },
+                    onOpenSettings = { screen = Screen.AiSettings },
+                )
                 Screen.Import -> ImportPacksScreen(onBack = { screen = Screen.Home })
                 Screen.Anki -> AnkiSetupScreen(onBack = { screen = Screen.Home })
                 Screen.Settings -> SettingsScreen(
@@ -49,6 +53,7 @@ fun HaqomuApp() {
                         themeMode = mode
                     },
                     onOpenAccessibility = { screen = Screen.Accessibility },
+                    onOpenAiSettings = { screen = Screen.AiSettings },
                     onReplaySetup = {
                         HaqomuPrefs.setSetupDone(context, false)
                         setupDone = false
@@ -57,6 +62,7 @@ fun HaqomuApp() {
                 )
                 Screen.Accessibility -> AccessibilityScreen(onBack = { screen = Screen.Home })
                 Screen.Model -> ModelScreen(onBack = { screen = Screen.Home })
+                Screen.AiSettings -> AiSettingsScreen(onBack = { screen = Screen.Home })
                 Screen.Update -> UpdateScreen(onBack = { screen = Screen.Home })
                 Screen.About -> AboutScreen(onBack = { screen = Screen.Home })
                 Screen.PopupPreview -> PopupPreviewScreen(onBack = { screen = Screen.Home })

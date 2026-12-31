@@ -66,6 +66,7 @@
     <string name="text_size_xlarge">Largest</string>
     <string name="text_size_sample">ذَهَبَ الطَّالِبُ إِلَى الْمَدْرَسَةِ.</string>
     <string name="text_size_hint">The size applies to dictionary entries in the popup.</string>
+    <string name="settings_ai_hint">Key, provider and model for recognising words on scans.</string>
     <string name="settings_floating">Floating button</string>
     <string name="settings_replay">Replay the setup wizard</string>
 
@@ -83,7 +84,7 @@
     <string name="about_data_hw">Hans Wehr, A Dictionary of Modern Written Arabic. © Harrassowitz Verlag. The text is not redistributed.</string>
     <string name="about_data_analyzer">Word form analysis ported from camel-tools: GPL-3.</string>
     <string name="about_privacy_title">Privacy</string>
-    <string name="about_privacy_network">The app sends nothing to the network. The only exceptions: downloading the optional model via your button (arrives with the model) and building the morphology pack from the official CAMeL archive on this device.</string>
+    <string name="about_privacy_network">The app sends nothing to the network. The exceptions: downloading the optional model via your button, building the morphology pack from the official CAMeL archive on this device, and AI recognition of words on scans (the «Scan (AI)» screen, off by default: only the cropped line with the dot leaves the device).</string>
     <string name="about_privacy_screen">Screen text is used only to find the sentence around the selected word. It is never stored.</string>
     <string name="about_privacy_history">No lookup history is kept.</string>
 
@@ -294,12 +295,61 @@
     <string name="reader_empty_title">Open a book</string>
     <string name="reader_empty_body">The book opens from local storage and is never uploaded. Tapping an Arabic word opens the same dictionary as text selection in other apps, with the sense for that sentence and the Add to Anki button.</string>
     <string name="reader_pick">Choose a book</string>
-    <string name="reader_formats">Formats: EPUB, PDF with a text layer, FB2, HTML, TXT. Scans without a text layer do not open: OCR is not implemented yet.</string>
+    <string name="reader_formats">Formats: EPUB, PDF with a text layer, FB2, HTML, TXT. Scans without a text layer open in the «Scan (AI)» screen: tapping a word recognises it via the chosen AI provider.</string>
     <string name="reader_loading">Opening: %1$s</string>
     <string name="reader_failed_title">The book did not open</string>
-    <string name="reader_failed_body">Could not read "%1$s". Supported formats: EPUB, PDF with a text layer, FB2, HTML, TXT. DRM-protected books and scans without text are not supported.</string>
+    <string name="reader_failed_body">Could not read \"%1$s\". Supported formats: EPUB, PDF with a text layer, FB2, HTML, TXT. DRM-protected books are not supported; open a scan without a text layer in the «Scan (AI)» screen.</string>
     <string name="reader_chapter_of">%1$s · %2$d of %3$d</string>
     <string name="reader_prev">Back</string>
     <string name="reader_next">Next</string>
     <string name="reader_tap_hint">Tap a word to open the dictionary</string>
+
+    <!-- Scan (AI) -->
+    <string name="home_scan">Scan (AI)</string>
+    <string name="home_scan_sub">Recognise a word on a book scan or a photo of a page</string>
+    <string name="scan_title">Scan (AI)</string>
+    <string name="scan_settings">AI settings</string>
+    <string name="scan_intro">Open a scanned book (PDF) or a photo of a page and tap a word. The app crops the line with a dot at the tap and asks the selected AI model which word lies under the dot. The word opens in the same popup with senses and the «Add to Anki» button.</string>
+    <string name="scan_disabled_title">AI requests are off</string>
+    <string name="scan_disabled_body">Scan recognition sends the cropped line of the page to the selected AI provider. That is the only thing that leaves the device. Turn on AI requests in settings, choose a provider, enter the API key and pick a model.</string>
+    <string name="scan_formats">Formats: PDF (scan or book page) and images (JPG, PNG, WEBP, BMP, HEIC).</string>
+    <string name="scan_pick">Choose a file</string>
+    <string name="scan_loading">Opening: %1$s</string>
+    <string name="scan_failed_title">The file did not open</string>
+    <string name="scan_failed_body">Could not open "%1$s". Check the format: PDF or an image. DRM-protected files are not supported.</string>
+    <string name="scan_page_of">Page %1$d of %2$d</string>
+    <string name="scan_prev">Previous page</string>
+    <string name="scan_next">Next</string>
+    <string name="scan_tap_hint">Tap a word to recognise it and open the dictionary</string>
+    <string name="scan_recognizing">Asking the model…</string>
+    <string name="scan_result">Recognised: %1$s</string>
+    <string name="scan_error_title">Not recognised</string>
+    <string name="scan_need_config">Set the provider, API key and model in AI settings.</string>
+    <string name="scan_page_loading">Opening the page…</string>
+    <string name="scan_page_failed">The page could not be rendered.</string>
+    <string name="scan_ai_title">AI settings</string>
+    <string name="scan_ai_intro">Provider, API key and model for recognising words on scans. The app does not test the key or the model with probe requests: the model list is refreshed with a button and the model is tried on the first tap.</string>
+    <string name="scan_ai_enable_title">Allow AI requests</string>
+    <string name="scan_ai_enable_hint">Off by default. While the switch is off, the scan screen sends nothing to the network.</string>
+    <string name="scan_ai_provider_title">Provider</string>
+    <string name="scan_ai_provider_gemini">Gemini</string>
+    <string name="scan_ai_provider_openrouter">OpenRouter</string>
+    <string name="scan_ai_provider_nvidia">NVIDIA</string>
+    <string name="scan_ai_key_label">API key</string>
+    <string name="scan_ai_key_hint">The key is kept only in the app settings and is sent only to the chosen provider. Each provider keeps its own key.</string>
+    <string name="scan_ai_need_key">Enter the API key first.</string>
+    <string name="scan_ai_fetch_models">Refresh model list</string>
+    <string name="scan_ai_models_title">Models that accept images</string>
+    <string name="scan_ai_models_count">Models found: %1$d</string>
+    <string name="scan_ai_models_empty">The provider answered, but no image-capable models are in the list. Type the model name manually.</string>
+    <string name="scan_ai_models_failed">Could not get the model list.</string>
+    <string name="scan_ai_models_stale">The list was fetched for a different key. Refresh it or pick the model manually.</string>
+    <string name="scan_ai_filter_label">Filter by name</string>
+    <string name="scan_ai_filter_none">Nothing found. Narrow the filter or type the model name manually.</string>
+    <string name="scan_ai_more_models">More models: %1$d. Narrow the filter to see them.</string>
+    <string name="scan_ai_manual_title">Model manually</string>
+    <string name="scan_ai_manual_hint">Model identifier, if it is not in the list or the list was not fetched.</string>
+    <string name="scan_ai_model_label">Model</string>
+    <string name="scan_ai_privacy_title">What goes to the network</string>
+    <string name="scan_ai_privacy_body">Only the cropped line of the page with a red dot at the tap and the instruction that defines the answer. The book, other pages and the key are not sent in the request body; no history is kept.</string>
 </resources>
