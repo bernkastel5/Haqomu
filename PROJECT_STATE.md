@@ -95,10 +95,11 @@
   модели, текст «что уходит в сеть».
 - [x] **Строки ru/en/ar** (+48 ключей, 329 в каждом), тексты о сканах в «О приложении»
   и читалке обновлены; вход в настройки ИИ — и из настроек приложения.
-- [x] CI **52985715034** и **52986566022** зелёные (`:app:assembleDebug :app:testDebugUnitTest`,
-  373 теста). APK из ветки `apk-build` (коммит 258d8a5, versionCode 29978823, sha256
-  `52ef337bb72d22758588991c2fed263d4a174139873163c6cc2f28adf434e24f`) лежит в корне Drive
-  рядом с `haqomu-BUILD.txt`; каждый пуш в ветку пересобирает его (versionCode = номер прогона CI).
+- [x] CI **52985715034** зелёный (`:app:assembleDebug :app:testDebugUnitTest`, 373 теста).
+  APK со сканом: ветка `apk-build` / релиз `apk-latest` / корень Google Drive
+  (`haqomu-debug.apk` + `haqomu-BUILD.txt` с коммитом, versionCode и sha256). Учтите:
+  хук `publishDebugApk` пересобирает APK на каждый пуш, а versionCode = номер прогона CI,
+  поэтому sha256 в `BUILD.txt` меняется от пуша к пушу даже без правок кода; сверять по `BUILD.txt`.
 - [ ] Приёмка на устройстве: живой запрос к Gemini/OpenRouter/NVIDIA с ключом заказчика,
   точность тапа по слову на реальном скане и фото, скорость разбора страницы 3000×4000.
 - Примечание: в песочнице нет Android SDK, поэтому `AiImaging` и `ScanDocument` сверены
